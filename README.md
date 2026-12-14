@@ -2,7 +2,14 @@
 
 ### Pull sports betting odds from OddsPapi easily
 
-Pull historical & upcoming odds across 60+ sports, 300+ bookmakers and 12k+ leagues. Historical data will be used to backtest some strategies. Upcoming data will be used to detect value bets.  
+Pull historical & upcoming odds across 60+ sports, 300+ bookmakers and 12k+ leagues. Historical data will be used to backtest some strategies. Upcoming data will be used to detect value bets. For more details about OddsPapi, read this: https://oddspapi.io/blog/what-is-oddspapi/  
+You can check the documentation here: https://oddspapi.io/docs  
+
+---
+
+## List To Do
+
+1 - create cache proprely  
 
 ---
 
@@ -27,6 +34,14 @@ Now, sign in into your OddsPapi account and copy your personal API Key. Your .en
 ODDSPAPI_API_KEY=<API_KEY>  
 ODDSPAPI_BASE_URL=https://api.oddspapi.io/v4
 ```
+
+---
+
+## Tutorials
+
+| Description                       | Link                                                            |
+| --------------------------------- | --------------------------------------------------------------- |
+| Prediction market terminal python | https://oddspapi.io/blog/prediction-market-terminal-python-cli/ |
 
 ---
 
@@ -67,3 +82,10 @@ Enter these commands at the root of the repository.
 | ------------------------------- | -------------------------------------------------- |
 | python -m tests.test_connection | Check if authentification is ok (consumes 1 quota) |
 | python -m tests.test_bookmakers | List all bookmakers available (consumes 1 quota)   |
+
+---
+
+## Notes
+
+1 - parallel call is not possible, it will create a 429 error: https://oddspapi.io/docs/errors  
+2 - add into config rate limit for each endpoint and use **retryMs**: https://oddspapi.io/docs/errors  
