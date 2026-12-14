@@ -1,8 +1,8 @@
 # OddsPapiAPI
 
-### Fetch sports betting odds from OddsPapi easily
+### Pull sports betting odds from OddsPapi easily
 
-Fetch historical & upcoming odds across 60+ sports, 300+ bookmakers and 12k+ leagues. Historical data will be used to backtest some strategies. Upcoming data will be used to detect value bets.  
+Pull historical & upcoming odds across 60+ sports, 300+ bookmakers and 12k+ leagues. Historical data will be used to backtest some strategies. Upcoming data will be used to detect value bets.  
 
 ---
 
@@ -22,14 +22,20 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Now, sign in into your OddsPapi account and copy your personal API Key. Your .env file should looks like:  
+```bash
+ODDSPAPI_API_KEY=<API_KEY>  
+ODDSPAPI_BASE_URL=https://api.oddspapi.io/v4
+```
+
 ---
 
 ## Features
 
-|              | Feature                | Description                                                 |
-| ------------ | ---------------------- | ----------------------------------------------------------- |
-| **Historic** | Fetch historical odds  | Retrieve past odds and match results for any sport event    |
-| **Upcoming** | Fetch upcoming matches | Retrieve odds and event details for upcoming sports matches |
+|              | Feature               | Description                                                   |
+| ------------ | --------------------- | ------------------------------------------------------------- |
+| **Historic** | Pull historical odds  | Pull past pre-match and live betting odds for any sport event |
+| **Upcoming** | Pull upcoming matches | Pull odds and event details for upcoming sports matches       |
 
 ---
 
@@ -39,7 +45,7 @@ OddsPapiAPI has two commands: **historic** and **upcoming**.
 
 ### oddspapi historic
 
-Fetch historical odds and results for past matches.  
+Pull historical odds and results for past matches (pre-match and live).  
 
 ```bash
 bla bla bla
@@ -47,8 +53,17 @@ bla bla bla
 
 ### oddspapi upcoming
 
-Fetch odds for upcoming matches.  
+Pull odds for upcoming matches.  
 
 ```bash
 bla bla bla
 ```
+
+### Test functions
+
+Enter these commands at the root of the repository.  
+
+| Command                         | Description                                        |
+| ------------------------------- | -------------------------------------------------- |
+| python -m tests.test_connection | Check if authentification is ok (consumes 1 quota) |
+| python -m tests.test_bookmakers | List all bookmakers available (consumes 1 quota)   |
