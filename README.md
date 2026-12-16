@@ -9,8 +9,6 @@ You can check the documentation here: https://oddspapi.io/docs
 
 ## List To Do
 
-1 - create cache proprely  
-
 ---
 
 ## Quick Start
@@ -49,6 +47,7 @@ ODDSPAPI_BASE_URL=https://api.oddspapi.io/v4
 
 |              | Feature               | Description                                                   |
 | ------------ | --------------------- | ------------------------------------------------------------- |
+| **Cache**    | Cache static data     | Cache sports, bookmakers, tournaments & markets to save quota |
 | **Historic** | Pull historical odds  | Pull past pre-match and live betting odds for any sport event |
 | **Upcoming** | Pull upcoming matches | Pull odds and event details for upcoming sports matches       |
 
@@ -56,32 +55,34 @@ ODDSPAPI_BASE_URL=https://api.oddspapi.io/v4
 
 ## CLI Usage
 
-OddsPapiAPI has two commands: **historic** and **upcoming**.  
+OddsPapiAPI has multiple commands: **cache**, **historic** and **upcoming**.  
 
-### oddspapi historic
-
-Pull historical odds and results for past matches (pre-match and live).  
+### oddspapi cache
 
 ```bash
+# Retrieve informtions about your account
+python -m oddspapi.account
+
+# Load data/cache/sports.json or fetch sports list from OddsPapi API 
+python -m oddspapi.cache.sports
+
+# Load data/cache/bookmakers.json or fetch bookmakers list from OddsPapi API 
+python -m oddspapi.cache.bookmakers
+```
+
+### oddspapi historic  
+
+```bash
+# Pull historical odds and results for past matches (pre-match and live).
 bla bla bla
 ```
 
-### oddspapi upcoming
-
-Pull odds for upcoming matches.  
+### oddspapi upcoming  
 
 ```bash
+# Pull odds for upcoming matches.
 bla bla bla
 ```
-
-### Test functions
-
-Enter these commands at the root of the repository.  
-
-| Command                         | Description                                        |
-| ------------------------------- | -------------------------------------------------- |
-| python -m tests.test_connection | Check if authentification is ok (consumes 1 quota) |
-| python -m tests.test_bookmakers | List all bookmakers available (consumes 1 quota)   |
 
 ---
 
@@ -89,3 +90,4 @@ Enter these commands at the root of the repository.
 
 1 - parallel call is not possible, it will create a 429 error: https://oddspapi.io/docs/errors  
 2 - add into config rate limit for each endpoint and use **retryMs**: https://oddspapi.io/docs/errors  
+3 - You will need data freshness. For more details: https://oddspapi.io/docs/data-freshness  
