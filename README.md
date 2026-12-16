@@ -9,6 +9,11 @@ You can check the documentation here: https://oddspapi.io/docs
 
 ## List To Do
 
+1 - Mapping entre les ligues qure tu as besoin de polymarket et ce que te propose OddsPapi. Tu devrais le mettre dans config/config.yaml pour ne pas altérer le cache/tournaments/<sport_slug>  
+2 - Créer un cache pour market  
+3 - Tester l'extraction des cotes pour une fixture  
+4 - Est-ce utile de garder les dossiers upcoming/ et historic/ metre directement les fichers upcoming.py et historic.py dans oddspapi/  
+
 ---
 
 ## Quick Start
@@ -45,11 +50,12 @@ ODDSPAPI_BASE_URL=https://api.oddspapi.io/v4
 
 ## Features
 
-|              | Feature               | Description                                                   |
-| ------------ | --------------------- | ------------------------------------------------------------- |
-| **Cache**    | Cache static data     | Cache sports, bookmakers, tournaments & markets to save quota |
-| **Historic** | Pull historical odds  | Pull past pre-match and live betting odds for any sport event |
-| **Upcoming** | Pull upcoming matches | Pull odds and event details for upcoming sports matches       |
+|              | Feature                          | Description                                                       |
+| ------------ | -------------------------------- | ----------------------------------------------------------------- |
+| **Cache**    | Cache static data                | Cache sports, bookmakers, tournaments & markets to save quota     |
+| **Planning** | Retrieve upcoming matches        | Retrieve upcoming event details for a specific sport              |
+| **Historic** | Retrieve historical odds         | Retrieve past pre-match and live betting odds for any sport event |
+| **Upcoming** | Retrieve upcoming matches & odds | Retrieve odds and event details for upcoming sports matches       |
 
 ---
 
@@ -71,6 +77,13 @@ python -m oddspapi.cache.bookmakers
 
 # Retrieve tournaments list neither through local cache (data/cache/tournaments/) nor from OddsPapi API
 python -m oddspapi.cache.tournaments --sport <sport_slug>
+```
+
+### oddspapi planning  
+
+```bash
+# Retrieve upcoming events in the next 86400 seconds from now for a specific sport (soccer) to create a planning
+python -m oddspapi.planning --sport soccer --seconds 86400
 ```
 
 ### oddspapi historic  
