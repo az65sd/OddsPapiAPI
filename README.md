@@ -60,14 +60,17 @@ OddsPapiAPI has multiple commands: **cache**, **historic** and **upcoming**.
 ### oddspapi cache
 
 ```bash
-# Retrieve informtions about your account
+# Retrieve informations about your account
 python -m oddspapi.account
 
-# Load data/cache/sports.json or fetch sports list from OddsPapi API 
+# Retrieve sports list neither through local cache (data/cache/sports.json) nor from OddsPapi API
 python -m oddspapi.cache.sports
 
-# Load data/cache/bookmakers.json or fetch bookmakers list from OddsPapi API 
+# Retrieve bookmakers list neither through local cache (data/cache/bookmakersjson) nor from OddsPapi API
 python -m oddspapi.cache.bookmakers
+
+# Retrieve tournaments list neither through local cache (data/cache/tournaments/) nor from OddsPapi API
+python -m oddspapi.cache.tournaments --sport <sport_slug>
 ```
 
 ### oddspapi historic  
