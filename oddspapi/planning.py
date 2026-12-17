@@ -1,4 +1,3 @@
-
 import argparse
 import json
 from datetime import datetime, timedelta, timezone
@@ -9,7 +8,7 @@ from oddspapi.core.client import OddsPapiClient
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 SPORTS_FILE = BASE_DIR / "data" / "cache" / "sports.json"
-PLANNING_DIR = BASE_DIR / "data" / "planning"
+PLANNING_DIR = BASE_DIR / "data" / "cache" / "planning"
 
 
 def get_fixtures(sport, seconds):
@@ -21,7 +20,7 @@ def get_fixtures(sport, seconds):
         seconds (int): Time window in seconds from now.
 
     Returns:
-        tuple: Fixtures data, from_date and to_date.
+        tuple: Fixtures data and current UTC date.
     """
 
     if seconds <= 0:
@@ -50,13 +49,12 @@ def get_fixtures(sport, seconds):
     now = datetime.now(timezone.utc)
     end = now + timedelta(seconds=seconds)
 
-    from_date = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    to_date = end.strftime("%Y-%m-%dT%H:%M:%SZ")
+    current_date = now.strftime("%Y-%m-%d")
 
     params = {
         "sportId": sport_id,
-        "from": from_date,
-        "to": to_date,
+        "from": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "to": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "statusId": 0,
         "hasOdds": True
     }
@@ -68,19 +66,18 @@ def get_fixtures(sport, seconds):
     if data is None:
         raise RuntimeError("Failed to fetch fixtures from OddsPapi API.")
 
-    return data, from_date, to_date
+    return data, current_date
 
 
-def save_fixtures(sport, from_date, to_date, fixtures):
+def save_fixtures(sport, current_date, fixtures):
     """
-    Save fixtures to data/planning/<sport>/<from_date>_<to_date>.json.
+    Save fixtures to data/cache/planning/<date>_<sport>.json.
     """
 
-    output_dir = PLANNING_DIR / sport
-    output_dir.mkdir(parents=True, exist_ok=True)
+    PLANNING_DIR.mkdir(parents=True, exist_ok=True)
 
-    filename = f"{from_date}_{to_date}.json"
-    output_file = output_dir / filename
+    filename = f"{current_date}_{sport}.json"
+    output_file = PLANNING_DIR / filename
 
     with output_file.open("w", encoding="utf-8") as file:
         json.dump(fixtures, file, indent=2, ensure_ascii=False)
@@ -108,15 +105,27 @@ def main():
 
     args = parser.parse_args()
 
-    fixtures, from_date, to_date = get_fixtures(
+    if args.seconds <= 0:
+        parser.error("--seconds must be greater than zero.")
+
+    # Generate current UTC date
+    current_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    # Check whether output file already exists
+    output_file = PLANNING_DIR / f"{current_date}_{args.sport}.json"
+
+    if output_file.exists():
+        print(f"Planning file already exists: {output_file}")
+        return
+
+    fixtures, current_date = get_fixtures(
         sport=args.sport,
         seconds=args.seconds
     )
 
     save_fixtures(
         sport=args.sport,
-        from_date=from_date,
-        to_date=to_date,
+        current_date=current_date,
         fixtures=fixtures
     )
 

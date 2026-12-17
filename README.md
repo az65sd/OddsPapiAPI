@@ -9,10 +9,10 @@ You can check the documentation here: https://oddspapi.io/docs
 
 ## List To Do
 
-1 - Mapping entre les ligues qure tu as besoin de polymarket et ce que te propose OddsPapi. Tu devrais le mettre dans config/config.yaml pour ne pas altérer le cache/tournaments/<sport_slug>  
-2 - Créer un cache pour market  
-3 - Tester l'extraction des cotes pour une fixture  
-4 - Est-ce utile de garder les dossiers upcoming/ et historic/ metre directement les fichers upcoming.py et historic.py dans oddspapi/  
+1 - Filtre sur les bookmakers que tu conserveras (skip clone et odds available = false)  
+1 - réfléchir à comment s'organiser: par market tout d'un coup etc...  
+2 - Mapping entre les ligues qure tu as besoin de polymarket et ce que te propose OddsPapi. Tu devrais le mettre dans config/config.yaml pour ne pas altérer le cache/tournaments/<sport_slug> ça permettra de filtrer le planning         
+4 - Est-ce utile de garder les dossiers upcoming/ et historic/ metre directement les fichers upcoming.py et historic.py dans oddspapi/    
 
 ---
 
@@ -61,7 +61,7 @@ ODDSPAPI_BASE_URL=https://api.oddspapi.io/v4
 
 ## CLI Usage
 
-OddsPapiAPI has multiple commands: **cache**, **historic** and **upcoming**.  
+OddsPapiAPI has multiple commands: **cache**, **odds**, **historic** and **upcoming**.  
 
 ### oddspapi cache
 
@@ -72,11 +72,21 @@ python -m oddspapi.account
 # Retrieve sports list neither through local cache (data/cache/sports.json) nor from OddsPapi API
 python -m oddspapi.cache.sports
 
-# Retrieve bookmakers list neither through local cache (data/cache/bookmakersjson) nor from OddsPapi API
+# Retrieve bookmakers list neither through local cache (data/cache/bookmakers.json) nor from OddsPapi API
 python -m oddspapi.cache.bookmakers
 
 # Retrieve tournaments list neither through local cache (data/cache/tournaments/) nor from OddsPapi API
 python -m oddspapi.cache.tournaments --sport <sport_slug>
+
+# Retrieve markets list neither through local cache (data/cache/markets.json) nor from OddsPapi API
+python -m oddspapi.cache.markets
+```
+
+### oddspapi odds
+
+```bash
+# Retrieve odds for a specific fixture
+python -m oddspapi.odds --fixtureId <fixtureId> --bookmakers <bookmaker1,bookmaker2,...,bookmakern>
 ```
 
 ### oddspapi planning  

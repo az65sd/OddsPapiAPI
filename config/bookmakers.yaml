@@ -1,0 +1,10 @@
+bookmakers:
+  
+  admiralbet.rs:
+    type: soft
+    courtry: serbia
+
+  lottoland:
+    type: soft
+    country: gibraltar
+
