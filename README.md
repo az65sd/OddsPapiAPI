@@ -9,7 +9,6 @@ You can check the documentation here: https://oddspapi.io/docs
 
 ## List To Do
 
-1 - Filtre sur les bookmakers que tu conserveras (skip clone et odds available = false)  
 1 - réfléchir à comment s'organiser: par market tout d'un coup etc...  
 2 - Mapping entre les ligues qure tu as besoin de polymarket et ce que te propose OddsPapi. Tu devrais le mettre dans config/config.yaml pour ne pas altérer le cache/tournaments/<sport_slug> ça permettra de filtrer le planning         
 4 - Est-ce utile de garder les dossiers upcoming/ et historic/ metre directement les fichers upcoming.py et historic.py dans oddspapi/    
@@ -42,9 +41,21 @@ ODDSPAPI_BASE_URL=https://api.oddspapi.io/v4
 
 ## Tutorials
 
-| Description                       | Link                                                            |
-| --------------------------------- | --------------------------------------------------------------- |
-| Prediction market terminal python | https://oddspapi.io/blog/prediction-market-terminal-python-cli/ |
+| Description                        | Link                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------ |
+| Consensus Odds                     | https://oddspapi.io/blog/consensus-odds-fair-odds-calculator-python/                 |
+| What is devig                      | https://oddspapi.io/blog/no-vig-odds-api/                                            |
+| Vig calculator                     | https://oddspapi.io/blog/vig-calculator-python-sportsbook-margin/                    |
+| Expected Value & CLV               | https://oddspapi.io/blog/expected-value-betting-python-ev-clv/                       |
+| Kelly Criterion                    | https://oddspapi.io/blog/kelly-criterion-staking-calculator-python/                  |
+| Bankroll management                | https://oddspapi.io/blog/risk-of-ruin-bankroll-simulator-python/                     |
+| CLV where you are the book         | https://oddspapi.io/blog/clv-sportsbook-line-audit/                                  |
+| JSON Odds Feed format parsing      | https://oddspapi.io/blog/json-odds-feed-format-parsing/                              |
+| From JSON to pandas Dataframe      | https://oddspapi.io/blog/pandas-odds-api-dataframe-tutorial/                         |
+| Prediction market terminal python  | https://oddspapi.io/blog/prediction-market-terminal-python-cli/                      |
+| Backtest Polymarket vs Sportsbooks | https://oddspapi.io/blog/prediction-market-accuracy-backtest-polymarket-sportsbooks/ |
+| Hedging strategy                   | https://oddspapi.io/blog/hedging-calculator-python/                                  |
+| Build a database odds              | https://oddspapi.io/blog/odds-database-python-sqlite/                                |
 
 ---
 
@@ -99,8 +110,12 @@ python -m oddspapi.planning --sport soccer --seconds 86400
 ### oddspapi historic  
 
 ```bash
-# Pull historical odds and results for past matches (pre-match and live).
-bla bla bla
+# Pull historical odds and results for past matches.
+python -m oddspapi.historic.historic
+    --sport <sportSlug> # Example: soccer, basketball, etc... For more sports, go to data/cache/sports.json
+    --category <categorySlug> # Stands for country (england, italy, etc...). For more countries, go to data/cache/tournaments/<sport>.json
+    --tournament <tournamentSlug> # Example: premier-league, nba, etc... For more tournaments, go to data/cache/tournaments/<sport>.json
+    --from <YYYY-MM-DD> # Pull finished matches from this beginning date to now
 ```
 
 ### oddspapi upcoming  
