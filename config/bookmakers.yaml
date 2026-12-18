@@ -2,9 +2,332 @@ bookmakers:
   
   admiralbet.rs:
     type: soft
-    courtry: serbia
+    country: serbia
+
+  apuestatotal:
+    type: soft
+    country: peru
+
+  atg.se:
+    type: soft
+    country: sweden
+
+  ballybet:
+    type: soft
+    country: usa
+
+  balkanbet.rs:
+    type: soft
+    country: serbia
+
+  bcgame:
+    type: crypto
+    country: belize
+
+  bet3000:
+    type: soft
+    country: germany
+
+  bet365:
+    type: soft
+    country: uk
+
+  bet99:
+    type: soft
+    country: canada
+
+  betamapola:
+    type: soft
+    country: costa-rica
+
+  betano:
+    type: soft
+    country: greece
+
+  betcity.nl:
+    type: soft
+    country: netherlands
+
+  betfair-ex:
+    type: exchange
+    country: uk
+
+  betfred:
+    type: soft
+    country: uk
+
+  betika:
+    type: soft
+    country: kenya
+
+  betmgm:
+    type: soft
+    country: usa
+
+  betmgm.co.uk:
+    type: soft
+    country: uk
+
+  betonline.ag:
+    type: soft
+    country: panama
+
+  betparx:
+    type: soft
+    country: usa
+
+  betpawa.cm:
+    type: soft
+    country: cameroon
+
+  betplay:
+    type: soft
+    country: colombia
+
+  betrivers:
+    type: soft
+    country: usa
+
+  betsson:
+    type: soft
+    country: sweden
+
+  betuk:
+    type: soft
+    country: uk
+
+  betus:
+    type: soft
+    country: usa
+
+  betwar:
+    type: soft
+    country: argentina
+
+  betway:
+    type: soft
+    country: uk
+
+  bingoal.be:
+    type: soft
+    country: belgium
+
+  bookmaker.eu:
+    type: soft
+    country: costa-rica
+
+  borgata:
+    type: soft
+    country: usa
+
+  bovada.lv:
+    type: soft
+    country: curacao
+
+  bwin:
+    type: soft
+    country: austria
+
+  caesars:
+    type: soft
+    country: usa
+
+  caliente:
+    type: soft
+    country: mexico
+
+  casapariurilor.ro:
+    type: soft
+    country: romania
+
+  cashpoint:
+    type: soft
+    country: austria
+
+  casumo:
+    type: soft
+    country: sweden
+
+  circasports:
+    type: soft
+    country: usa
+
+  cloudbet:
+    type: crypto
+    country: curacao
+
+  codere.es:
+    type: soft
+    country: spain
+
+  coolbet:
+    type: soft
+    country: estonia
+
+  coral:
+    type: soft
+    country: uk
+
+  dafabet:
+    type: soft
+    country: philipina
+
+  desertdiamond:
+    type: soft
+    country: usa
+
+  draftkings:
+    type: soft
+    country: usa
+
+  draftkings-predictions:
+    type: prediction-market
+    country: usa
+
+  duel:
+    type: crypto
+    country: usa
+
+  duelbits:
+    type: crypto
+    country: curacao
+
+  estrelabet:
+    type: soft
+    country: brazil
+
+  eurobet.it:
+    type: soft
+    country: italia
+
+  expekt.dk:
+    type: soft
+    country: denmark
+
+  expekt.se:
+    type: soft
+    country: sweden
+
+  fanduel:
+    type: soft
+    country: usa
+
+  fliff:
+    type: soft
+    country: usa
+
+  fonbet:
+    type: soft
+    country: russia
+
+  efortuna.pl:
+    type: soft
+    country: poland
+
+  fourwinds:
+    type: soft
+    country: usa
+
+  gamdom:
+    type: crypto
+    country: costa-rica
+
+  goldbet.it:
+    type: soft
+    country: italia
+
+  grosvenor:
+    type: soft
+    country: uk
+
+  hardrockbet:
+    type: soft
+    country: usa
+
+  jacks.nl:
+    type: soft
+    country: netherlands
+
+  jazzsports:
+    type: soft
+    country: costa-rica
+
+  kaiyun:
+    type: soft
+    country: asia
+
+  kalshi:
+    type: prediction-market
+    country: usa
+
+  kto:
+    type: soft
+    country: brazil
+
+  ladbrokes:
+    type: soft
+    country: uk
+
+  leovegas:
+    type: soft
+    country: sweden
+
+  limitless-ex:
+    type: prediction-market
+    country: panama
 
   lottoland:
     type: soft
     country: gibraltar
 
+  marathonbet:
+    type: soft
+    country: uk
+
+  maxbet.rs:
+    type: soft
+    country: serbia
+
+  megadice:
+    type: crypto
+    country: international
+
+  midnite:
+    type: soft
+    country: uk
+
+  mozzartbet:
+    type: soft
+    country: serbia
+
+  mrgreen:
+    type: soft
+    country: europe
+
+  myriad:
+    type: prediction-market
+    country: usa
+
+  mystake:
+    type: crypto
+    country: curacao
+
+  napoleonsports.be:
+    type: soft
+    country: belgium
+
+  neds.com.au:
+    type: soft
+    country: australia
+
+  netbet:
+    type: soft
+    country: malta
+
+  oddset:
+    type: soft
+    country: germany
+
+  overtime.io:
+    type: crypto
+    country: international
