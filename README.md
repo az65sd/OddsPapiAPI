@@ -56,6 +56,7 @@ ODDSPAPI_BASE_URL=https://api.oddspapi.io/v4
 | Backtest Polymarket vs Sportsbooks | https://oddspapi.io/blog/prediction-market-accuracy-backtest-polymarket-sportsbooks/ |
 | Hedging strategy                   | https://oddspapi.io/blog/hedging-calculator-python/                                  |
 | Build a database odds              | https://oddspapi.io/blog/odds-database-python-sqlite/                                |
+| Retrieve FT & HT for a event + startTime is best | https://oddspapi.io/blog/scores-and-odds-api/                          |
 
 ---
 
@@ -77,9 +78,6 @@ OddsPapiAPI has multiple commands: **cache**, **odds**, **historic** and **upcom
 ### oddspapi cache
 
 ```bash
-# Retrieve informations about your account
-python -m oddspapi.account
-
 # Retrieve sports list neither through local cache (data/cache/sports.json) nor from OddsPapi API
 python -m oddspapi.cache.sports
 
@@ -93,11 +91,17 @@ python -m oddspapi.cache.tournaments --sport <sport_slug>
 python -m oddspapi.cache.markets
 ```
 
-### oddspapi odds
+### oddspapi tests
 
 ```bash
-# Retrieve odds for a specific fixture
-python -m oddspapi.odds --fixtureId <fixtureId> --bookmakers <bookmaker1,bookmaker2,...,bookmakern>
+# Retrieve informations about your account
+python -m oddspapi.tests.account
+
+# Retrieve scores for a specific fixtureId
+python -m oddspapi.tests.scores --fixtureId <fixtureId>
+
+# Retrieve historical odds for a specific fixtureId
+python -m oddspapi.tests.historical_odds --fixtureId <fixtureId> --bookmakers <bookmaker1,bookmaker2,bookmaker3>
 ```
 
 ### oddspapi planning  
@@ -116,6 +120,9 @@ python -m oddspapi.historic.historic
     --category <categorySlug> # Stands for country (england, italy, etc...). For more countries, go to data/cache/tournaments/<sport>.json
     --tournament <tournamentSlug> # Example: premier-league, nba, etc... For more tournaments, go to data/cache/tournaments/<sport>.json
     --from <YYYY-MM-DD> # Pull finished matches from this beginning date to now
+    --period <period> # fulltime, p1, etc... For more periods, go to data/cache/markets.json
+    --marketType <marketType> # 1x2, totals, etc... For more marketTypes, go to data/cache/markets.json
+    --handicap <handicap> # 0.0, -21.5, etc... For more handicaps, go to data/cache/markets.json
 ```
 
 ### oddspapi upcoming  

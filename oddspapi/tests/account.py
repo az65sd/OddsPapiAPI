@@ -1,4 +1,4 @@
-from oddspapi.core.client import OddsPapiClient
+from ..core.client import OddsPapiClient
 
 
 def get_account():
@@ -10,7 +10,9 @@ def get_account():
         data = client.get("/account")
 
     if data is None:
-        raise RuntimeError("Failed to retrieve OddsPapi account information.")
+        raise RuntimeError(
+            "Failed to retrieve OddsPapi account information."
+        )
 
     return data
 
